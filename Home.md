@@ -1,0 +1,25 @@
+# 2025 Offseason Software Training Wiki
+
+Welcome to the 971 software training program. This wiki contains the resources and instructions you'll need to become ready to contribute valuable robot code when the season begins.
+
+## Goals
+
+By the end of the offseason, we hope you will have learned these skills:
+1. Proficiency in WPILib command-based programming
+2. Ability to use version control (git, GitHub) following our contributing guidelines
+3. Confidence in problem solving (debugging, code reviews, testing)
+
+## Training Structure
+
+- **Lessons**: Each lesson page contains explanations, code examples, and diagrams
+- **Tasks**: For each lesson, you'll find template code in the `/tasks` directory to begin your assignments
+- **Workflow**: All work is done in branches on this repository
+
+## Lessons
+
+1. [Tooling Setup](./Tooling-Setup)
+2. [Lesson 1: Git and GitHub Basics](./Lesson1)
+
+## Contact
+
+If you have any questions, please reach out to the training team leads.
