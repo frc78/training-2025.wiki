@@ -18,7 +18,9 @@ By the end of the offseason, we hope you will have learned these skills:
 ## Lessons
 
 1. [Tooling Setup](./Tooling-Setup)
-2. [Lesson 1: Git and GitHub Basics](./Lesson1)
+2. [Lesson 1: Intro to Git & GitHub](./Lesson-1:-Intro-to-Git-&-GitHub)
+3. [Lesson 2: Intro to WPILib](./Lesson-2:-Intro-to-WPILib)
+4. [Lesson 3: Subsystems](./Lesson-3:-Subsystems)
 
 ## Contact
 
