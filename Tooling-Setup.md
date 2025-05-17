@@ -12,11 +12,6 @@ It's highly suggested that you [install](https://learn.microsoft.com/en-us/windo
 If you don't have one, create one.  
 Pick a name that you are willing to put on your resume and share with the world.
 
-### 2. Create a GitHub repository on your account
-- Hit the “Create new” button on the top right, then hit “New repository”
-- Name the repository `971-software-training-2025`
-- You will use this to upload all your projects from the training
-
 ## SSH Connection to GitHub
 
 ### 3. Check if you have SSH keys already
@@ -77,9 +72,9 @@ Follow the instructions here:
 - Install **"Everything"**
 - Choose **"Download for this computer only"**
 
-## Download the Source Code
+## Download the Training Repository
 
-### 9. `cd` to the location where you want the source code folder.
+### 9. `cd` to the location where you want the training-2025 folder.
 
 #### Windows users only:
 
