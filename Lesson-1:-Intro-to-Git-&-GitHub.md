@@ -69,13 +69,13 @@
    - When you first `git push` from a branch, GitHub should give you a link to create a PR
    - If not, you can press the "Contribute" button from the branch to make a PR
 
-<img width="860" alt="image" src="https://github.com/user-attachments/assets/749d98b2-2e7a-4613-a84e-d3e00d619093" />
+   <img width="860" alt="image" src="https://github.com/user-attachments/assets/749d98b2-2e7a-4613-a84e-d3e00d619093" />
 
 9. Team reviews and merges it into main
 
-<img width="524" alt="image" src="https://github.com/user-attachments/assets/06005818-3133-44d4-be98-334ac8ccd98f" />
+   <img width="524" alt="image" src="https://github.com/user-attachments/assets/06005818-3133-44d4-be98-334ac8ccd98f" />
 
-> Note: Never commit directly to main
+   > Note: Never commit directly to main
 
 ## Basic Git Commands
 
