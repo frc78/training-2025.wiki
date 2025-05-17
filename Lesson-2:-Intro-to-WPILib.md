@@ -45,7 +45,7 @@ Example:
 - Each command typically controls one or more subsystems
   - Only one command can control a subsystem at a time
 
-### Defining a Command object
+### Declaring a Command object
 
 - means defining an action
 - **DOES NOT RUN BY ITSELF**
@@ -58,7 +58,6 @@ Commands.runOnce(() -> { ... })
 Commands.sequence(cmd1, cmd2, ...)
 cmd1.andThen(cmd2)
 new InstantCommand(() -> { ... })
-class MyCommand extends Command { ... }
 ```
 
 ### Scheduling a Command
