@@ -148,7 +148,7 @@ Git Cheat Sheet:
 
 ## Post-Lesson Activity
 
-1. Push your solution for the evaluation project onto this repo (training-2025)
+1. Push your solution for the Java evaluation project onto this repo in [tasks/java-evaluation/](https://github.com/frc971/training-2025/tree/main/tasks/java-evaluation)
 2. Create a PR and add reviewers
 3. Peer review 2 other people’s work (give comments)
 4. Resolve any comments that were given
