@@ -1,5 +1,3 @@
-# Lesson 2: Intro to WPILib
-
 ## What is WPILib?
 
 - WPILib = The library/framework we use to program our robot in Java
