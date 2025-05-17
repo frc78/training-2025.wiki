@@ -1,5 +1,3 @@
-# Lesson 1: Intro to Git & GitHub
-
 ## What is Git?
 
 - A version control system
