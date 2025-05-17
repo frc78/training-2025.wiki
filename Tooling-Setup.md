@@ -16,9 +16,9 @@ Pick a name that you are willing to put on your resume and share with the world.
 
 ### 3. Check if you have SSH keys already
 Run the following command in your terminal:
-~~~
+```
 ls -1 ~/.ssh/*.pub
-~~~
+```
 
 - If one or more `.pub` files are shown, you already have SSH keys.
 - If you don't have any, generate them by following [these instructions](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
@@ -29,15 +29,15 @@ ls -1 ~/.ssh/*.pub
 > `~/.ssh/id_ed25519` (without the `.pub`) is the **private** key. It is NOT okay to share with anyone or any website.
 
 ### 4. Copy the entire output of the following command:
-~~~
+```
 cat ~/.ssh/id_ed25519.pub # <- update the filename as needed
-~~~
+```
 
 ### 5. Setup your signing keys:
-~~~
+```
 git config --global gpg.format ssh
 git config --global user.signingkey ~/.ssh/id_ed25519.pub
-~~~
+```
 
 ### 6. Add your SSH key to GitHub:
 - Go to [https://github.com/settings/keys](https://github.com/settings/keys)
@@ -50,12 +50,12 @@ If your public key's name isn't `~/.ssh/id_ed25519.pub`, either:
 - Create a key with that name. See above, OR
 - Rename your existing key set, OR
 - Add the following to `~/.ssh/config`:
-  ~~~
+  ```
   Host github.com
     AddKeysToAgent yes
     User git
     IdentityFile ~/.ssh/id_ed25519 # Update with the key name.
-  ~~~
+  ```
 
 ### 7. Test SSH Connection
 Follow the instructions here:  
@@ -82,23 +82,27 @@ It’s recommended to save source code to your Windows home directory (`C:\Users
 
 Then do a soft link from the WSL home directory to it so you can access it easily from the terminal.
 
-~~~
+```
 cd /mnt/c/Users; cd $USER
-~~~
+```
 
 If that doesn't work, type:
-~~~
+```
 ls -1d /mnt/c/Users/*
-~~~
+```
 
 to see what home directories are available and `cd` into it.
 
-### 10. Once you are in the correct location:
+Once you are sure that you are in the location where you want to source, do:
+```
+ln -sf $PWD/971-robot-2025 ~/971-robot-2025
+```
 
-~~~
-ln -sf $PWD/971-robot-2025 ~/training-2025
+### 10. Clone the repository
+
+```
 git clone git@github.com:frc971/training-2025.git
-~~~
+```
 
 If you don't have git, download it [here](https://git-scm.com/downloads).
 
@@ -113,3 +117,4 @@ If you don't have git, download it [here](https://git-scm.com/downloads).
 ## Final Step
 
 ### 12. Read [`CONTRIBUTING.md`](https://github.com/frc971/971-robot-2025/blob/main/CONTRIBUTING.md)
+
