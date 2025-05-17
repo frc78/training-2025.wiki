@@ -2,6 +2,10 @@
 
 Welcome to the 971 software training program. This wiki contains the resources and instructions you'll need to become ready to contribute valuable robot code when the season begins.
 
+## Prerequisites
+
+- Show basic experience in Object-Oriented Java by completing the [Java evaluation task](https://github.com/frc971/training-2025/blob/main/tasks/java-evaluation/README.md)
+
 ## Goals
 
 By the end of the offseason, we hope you will have learned these skills:
