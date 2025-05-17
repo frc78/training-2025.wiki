@@ -58,6 +58,7 @@ Commands.runOnce(() -> { ... })
 Commands.sequence(cmd1, cmd2, ...)
 cmd1.andThen(cmd2)
 new InstantCommand(() -> { ... })
+class MyCommand extends Command { ... }
 ```
 
 ### Scheduling a Command
