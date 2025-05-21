@@ -43,9 +43,9 @@ Got it — here's the revised version with an **Examples:** section and short de
 
 ### Examples
 
-Run intakeCommand while A is held:
+Run intakeCommand when button 2 is pressed:
 ```java
-driverController.buttonA().whileTrue(() -> intake.intakeCommand());
+joystick.button(2).onTrue(intake.intakeCommand());
 ```
 
 Set arcadeDriveCommand to run by default:
