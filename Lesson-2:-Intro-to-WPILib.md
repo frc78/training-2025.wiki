@@ -122,6 +122,7 @@ It uses method chaining (specifically `.andThen()`) to run these actions one aft
 - These are called **command factories**
   - Keeps code organized and reusable
   - Placed inside the Subsystem class (if specific) or a class inside the `commands/` folder
+- When placed inside a Subsystem class, use `this` as the required subsystem (it's a reference to the instance of the class)
 
 Example (inside a `Climber` subsystem):
 
@@ -159,10 +160,5 @@ Let’s trace through how **input** (button) turns into **output** (motor) in ou
 See: the [971-robot-2025](https://github.com/frc971/971-robot-2025/tree/main) repo.
 
 ## Task for This Lesson
-
-- Create a **command factory method** inside the `Climber` subsystem
-- Bind it to the **A button** on the joystick
-- The command should print `"Climb starting"` when A is pressed
-- Test out your code in a simulation
 
 > A template project is provided for you [here (TODO)]()
