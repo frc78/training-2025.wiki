@@ -32,18 +32,28 @@ Our job: use WPILib to design how the robot thinks and behaves
 - We bind Commands to Triggers (like button presses) in the `configureBindings` method inside the `RobotContainer` class
 - We can also specify a **default command** for a Subsystem that runs continuously
 
-Example:
+Got it — here's the revised version with an **Examples:** section and short descriptions per example:
 
-> When the `leftBumper` button on the joystick is pressed, run the `seedFieldCentric` command
+---
 
-> By default, continuously run the `roller` Subsystem based on what the joystick triggers read
+## Command Sources: Triggers and Default Commands
 
-## Commands
+* We bind Commands to Triggers (like button presses) in `configureBindings` in `RobotContainer`
+* We can also set a default command for a Subsystem to run when idle
 
-- Commands define robot actions/behaviors that tell subsystems what to do
-  - Use subsystem methods to move motors, etc.
-- Each command typically controls one or more subsystems
-  - Only one command can control a subsystem at a time
+### Examples
+
+Run intakeCommand while A is held:
+```java
+driverController.buttonA().whileTrue(() -> intake.intakeCommand());
+```
+
+Set arcadeDriveCommand to run by default:
+```java
+drive.setDefaultCommand(drive.arcadeDriveCommand(
+    () -> driverController.getLeftY(),
+    () -> driverController.getRightX()));
+```
 
 ### Declaring a Command object
 
