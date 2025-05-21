@@ -93,7 +93,7 @@ Commands.runOnce(() -> intake.retract(), intake)
 Example:
 
 ```java
-Commands.runOnce(() -> shooter.spinUp(), shooter)
+Commands.runOnce(() -> shooter.spinUp(), shooter) 
         .andThen(Commands.waitSeconds(2))
         .andThen(Commands.runOnce(() -> shooter.fire(), shooter));
 ```
@@ -117,7 +117,12 @@ Example (inside a `Climber` subsystem):
 
 ```java
 public Command readyClimb() {
-    return Commands.runOnce(() -> {if (climbIsReady()) climbState = ClimbState.PULL; }, this);
+  return Commands.runOnce(
+      // lambdas with more than one expression should be wrapped in curly braces {}
+      () -> {
+        if (climbIsReady()) climbState = ClimbState.PULL;
+      },
+      this);
 }
 ```
 
