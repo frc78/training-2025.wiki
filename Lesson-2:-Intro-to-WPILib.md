@@ -29,15 +29,6 @@ Our job: use WPILib to design how the robot thinks and behaves
 
 ## Command Sources: Triggers and Default Commands
 
-- We bind Commands to Triggers (like button presses) in the `configureBindings` method inside the `RobotContainer` class
-- We can also specify a **default command** for a Subsystem that runs continuously
-
-Got it — here's the revised version with an **Examples:** section and short descriptions per example:
-
----
-
-## Command Sources: Triggers and Default Commands
-
 * We bind Commands to Triggers (like button presses) in `configureBindings` in `RobotContainer`
 * We can also set a default command for a Subsystem to run when idle
 
