@@ -63,7 +63,7 @@
    ```
    git push
    ```
-8. Open a Pull Request (PR) and add reviewers
+8. Click on the link to open a Pull Request (PR) and add reviewers
    - When you first `git push` from a branch, GitHub should give you a link to create a PR
    - If not, you can press the "Contribute" button from the branch to make a PR
 
