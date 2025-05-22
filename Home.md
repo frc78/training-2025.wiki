@@ -16,7 +16,7 @@ By the end of the offseason, we hope you will have learned these skills:
 ## Training Structure
 
 - **Lessons**: Each lesson page contains explanations, code examples, and diagrams
-- **Tasks**: For each lesson, you'll find template code in the `/tasks` directory to begin your assignments
+- **Tasks**: Each task folder in [`/tasks`](https://github.com/frc971/training-2025/tree/main/tasks) contains template code and its own README.md with instructions
 - **Workflow**: All work is done in branches on this repository
 
 ## Lessons
@@ -28,4 +28,4 @@ By the end of the offseason, we hope you will have learned these skills:
 
 ## Contact
 
-If you have any questions, please reach out to the training team leads.
+If you have any questions, please reach out to the training leads.
