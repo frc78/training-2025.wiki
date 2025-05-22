@@ -70,8 +70,7 @@
    To push the current branch and set the remote as upstream, use
    
        git push --set-upstream origin my-feature-branch
-   ```
-   Then, if you follow that advice and run:
+   ```   Then, if you follow that advice and run:
    `git push --set-upstream origin my-feature-branch`
    Git will push the branch and say something like:
    ```
