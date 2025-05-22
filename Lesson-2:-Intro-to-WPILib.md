@@ -4,6 +4,7 @@
 - Built for FRC
 - Contains useful classes and methods for interacting with many parts of the FRC control system
   - Handles: motors, sensors, joysticks, the driver station, etc.
+- Uses a powerful command-based framework for handling behavior
 
 Our job: use WPILib to design how the robot thinks and behaves
 
