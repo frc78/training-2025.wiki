@@ -60,6 +60,7 @@ Commands.runOnce(() -> { ... })
 Commands.sequence(cmd1, cmd2, ...)
 cmd1.andThen(cmd2)
 new InstantCommand(() -> { ... })
+subsystem.someCommandFactory()
 ```
 
 ### Scheduling a Command
