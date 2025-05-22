@@ -63,34 +63,34 @@
    ```
    git push
    ```
-**Note:** 
-If pushing on a local branch for a new time, `git push ` will give you this error: 
-```
-fatal: The current branch my-feature-branch has no upstream branch.
-To push the current branch and set the remote as upstream, use
-
-    git push --set-upstream origin my-feature-branch
-```
-Then, if you follow that advice and run:
-`git push --set-upstream origin my-feature-branch`
-Git will push the branch and say something like:
-```
-Enumerating objects: 5, done.
-Counting objects: 100% (5/5), done.
-Delta compression using up to 8 threads
-Compressing objects: 100% (3/3), done.
-Writing objects: 100% (5/5), 500 bytes | 500.00 KiB/s, done.
-Total 5 (delta 2), reused 0 (delta 0), pack-reused 0
-remote:
-remote: Create a pull request for 'my-feature-branch' on GitHub by visiting:
-remote:      https://github.com/your-user/your-repo/pull/new/my-feature-branch
-remote:
-To github.com:your-user/your-repo.git
- * [new branch]      my-feature-branch -> my-feature-branch
-Branch 'my-feature-branch' set up to track remote branch 'my-feature-branch' from 'origin'.
-```
-8. Click on the link to open a Pull Request (PR) and add reviewers
-   - When you first `git push` from a branch, GitHub should give you a link to create a PR
+   **NOTE:** 
+   If pushing on a local branch for a new time, `git push` will give you this error: 
+   ```
+   fatal: The current branch my-feature-branch has no upstream branch.
+   To push the current branch and set the remote as upstream, use
+   
+       git push --set-upstream origin my-feature-branch
+   ```
+   Then, if you follow that advice and run:
+   `git push --set-upstream origin my-feature-branch`
+   Git will push the branch and say something like:
+   ```
+   Enumerating objects: 5, done.
+   Counting objects: 100% (5/5), done.
+   Delta compression using up to 8 threads
+   Compressing objects: 100% (3/3), done.
+   Writing objects: 100% (5/5), 500 bytes | 500.00 KiB/s, done.
+   Total 5 (delta 2), reused 0 (delta 0), pack-reused 0
+   remote:
+   remote: Create a pull request for 'my-feature-branch' on GitHub by visiting:
+   remote:      https://github.com/your-user/your-repo/pull/new/my-feature-branch
+   remote:
+   To github.com:your-user/your-repo.git
+    * [new branch]      my-feature-branch -> my-feature-branch
+   Branch 'my-feature-branch' set up to track remote branch 'my-feature-branch' from 'origin'.
+   ```
+8. Click on the link given in the Git message above to open a Pull Request (PR) and add reviewers
+   - When you `git push` from a branch, GitHub should give you a link to create a PR
    - If not, you can press the "Contribute" button from the branch to make a PR
 
    <img width="860" alt="image" src="https://github.com/user-attachments/assets/749d98b2-2e7a-4613-a84e-d3e00d619093" />
