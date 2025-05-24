@@ -17,7 +17,7 @@ Think of each subsystem as a *self-contained box* that manages a specific robot 
 - `.SetNeutralMode(Brake/Coast)`
 ## Overview
 For each subsystem (eg. Wrist), you may see:
-![alt text](image-1.png)
+![image](https://github.com/user-attachments/assets/2f0b93e6-dd29-4a0c-a845-4165425b3313)
 > Each plays a different role to make code clean, testable, and adaptable. 
 ## Why This Structure?
 - Makes it easier to switch between real robot and simulation
