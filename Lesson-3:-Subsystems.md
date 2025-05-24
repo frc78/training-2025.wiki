@@ -11,24 +11,19 @@ Think of each subsystem as a *self-contained box* that manages a specific robot 
     - Motion profiling
     - Current limiting
 ## Key Talon FX Features
-- Tells the motor to spin foward/backward at x percent power (Motor output power is in between -1.0 to 1.0): `.Set(ControlMode::PercentOutput, value)`
+- Tells the motor to spin forward/backward at x percent power (Motor output power is in between -1.0 to 1.0): `.Set(ControlMode::PercentOutput, value)`
 - Returns motor's encoder position: `.GetSelectedSensorPosition()`
 - Tunes motor's built-in PID controllers: `.Config_kP(...)`, `.Config_kI(...)`, `.Config_kD(...)`, `.Config_kF(...)`
 - `.SetNeutralMode(Brake/Coast)`
 ## Overview
 For each subsystem (eg. Wrist), you may see:
-- `Wrist.java`
-- `WristIO.java`
-- `WristIOTalonFX.java`
-- `WristIOSim.java`
-
 ![alt text](image-1.png)
 > Each plays a different role to make code clean, testable, and adaptable. 
 ## Why This Structure?
 - Makes it easier to switch between real robot and simulation
 - Supports hardware abstraction
 - Enables unit testing without needing the robot
-- Encourages clean seperation of logic
+- Encourages clean separation of logic
 ## File 1 - `Wrist.java`
 aka the main logic of the subsystem
 - Receives sensor data from `WristIO`
@@ -38,7 +33,7 @@ aka the main logic of the subsystem
 ## File 2 - `WristIO.java`
 aka the Java interface file
 - Defines the contract between the logic and the hardware
-- Includes methods like `updateInputs()`, `setVoltage()`, etc. that must be provdied by the real/sim classes.
+- Includes methods like `updateInputs()`, `setVoltage()`, etc. that must be provided by the real/sim classes.
 ```
 public interface WristIO {
     public void updateInputs(WristIOInputs inputs);
@@ -55,7 +50,7 @@ aka real hardware implementation
 > Plug in this file for real-world operation
 ## File 4 - `WristIOSim.java`
 aka simulation implementation
-- Mocks sensor values and simulates movemennt
+- Mocks sensor values and simulates movement
 - Lets you run and test `Wrist.java` without a robot
 - Implements `WristIO` using WPILib's sim features
 > Swap this in when testing in the simulation
@@ -64,7 +59,7 @@ aka simulation implementation
   
   ↕ (uses)
 
-`WristIO` (interface)
+`WristIO.java` (interface)
 
   ↕ (implemented by)
 
