@@ -26,6 +26,7 @@ For each subsystem (eg. Wrist), you may see:
 - Encourages clean separation of logic
 ## File 1 - `Wrist.java`
 aka the main logic of the subsystem
+- Owns an instance of `WristIO`
 - Receives sensor data from `WristIO`
 - Tells `WristIO` what motor outputs to apply
 - Holds PID loops, state machines, etc.
@@ -34,13 +35,28 @@ aka the main logic of the subsystem
 aka the Java interface file
 - Defines the contract between the logic and the hardware
 - Includes methods like `updateInputs()`, `setVoltage()`, etc. that must be provided by the real/sim classes.
-```
+```java
 public interface WristIO {
-    public void updateInputs(WristIOInputs inputs);
-    public void setVoltage(double volts);
+  public default void updateInputs(WristIOInputs inputs) {}
+  public default void setVoltage(Voltage voltage) {}
+  public default void setBrakeMode(boolean enable) {}
+  /** Reset the motor encoder to the specified position. */
+  public default void resetPosition(Angle position) {}
 }
 ```
 - It ensures that implementations like `WristIOTalonFX` or `WristIOSim` will work when using `Wrist.java`
+
+Implementation example:
+```java
+public class WristTalonFX implements WristIO {
+  @Override
+  public void setVoltage(Voltage voltage) {
+    motor.setControl(voltageRequest.withOutput(voltage.in(Volts)));
+  }
+  // more implementation...
+}
+```
+
 > No matter the type of implementation, follow this interface
 ## File 3 - `WristIOTalonFX.java`
 aka real hardware implementation
@@ -69,7 +85,7 @@ aka simulation implementation
 > Choose which implementation to use based on which real/sim build mode you want to run
 ### How to "Plug In" The Implementation
 - Inside `RobotContainer`, create your subsystem like this:
-```
+```java
 // For real robot
 Wrist wrist = new Wrist(new WristIOTalonFX());
 // For sim
