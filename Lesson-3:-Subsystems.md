@@ -41,7 +41,7 @@ public interface WristIO {
 }
 ```
 - It ensures that implementations like `WristIOTalonFX` or `WristIOSim` will work when using `Wrist.java`
-> No matter the type of implementation, follow this interface"
+> No matter the type of implementation, follow this interface
 ## File 3 - `WristIOTalonFX.java`
 aka real hardware implementation
 - Implements `WristIO` using a TalonFX motor
