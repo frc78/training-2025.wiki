@@ -154,4 +154,4 @@ See: the [971-robot-2025](https://github.com/frc971/971-robot-2025/tree/main) re
 
 ## Task for This Lesson
 
-> A template project is provided for you [here (TODO)]()
+Follow the instructions [here](https://github.com/frc971/training-2025/tree/main/tasks/lesson2-indexer-task#lesson-2-intro-to-wpilib-indexer-task). A template project is provided for you in the same folder.
