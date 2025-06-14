@@ -74,7 +74,11 @@ Follow the instructions here:
 
 ## Download the Training Repository
 
-### 9. `cd` to the location where you want the training-2025 folder.
+### 9. Get access to the GitHub organization
+
+Message a training lead on Slack with your GitHub username to be added to the organization and be able to access the training-2025 repository.
+
+### 10. `cd` to the location where you want the training-2025 folder.
 
 #### Windows users only:
 
@@ -95,10 +99,10 @@ to see what home directories are available and `cd` into it.
 
 Once you are sure that you are in the location where you want to source, do:
 ```
-ln -sf $PWD/971-robot-2025 ~/971-robot-2025
+ln -sf $PWD/training-2025 ~/training-2025
 ```
 
-### 10. Clone the repository
+### 11. Clone the repository
 
 ```
 git clone git@github.com:frc971/training-2025.git
@@ -108,7 +112,7 @@ If you don't have git, download it [here](https://git-scm.com/downloads).
 
 ## Open in VS Code
 
-### 11. Open the folder
+### 12. Open the folder
 
 - Go to **File -> Open Folder**
 - Navigate to the directory where you did `git clone`
