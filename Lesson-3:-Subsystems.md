@@ -38,7 +38,7 @@ aka the main logic of the subsystem
 aka the Java interface file
 - Defines the contract between the logic and the hardware
 - Includes methods like `updateInputs()`, `setVoltage()`, etc. that must be provided by the real/sim classes.
-```
+```java
 public interface WristIO {
     public void updateInputs(WristIOInputs inputs);
     public void setVoltage(double volts);
@@ -51,7 +51,7 @@ public interface WristIO {
 - Used to pass data like senor readings and status info from the IO implementation (eg, `WristIOTalonFX`) to the main subsystem logic (`Wrist.java`)
 #### Where It Is Set
 - Inside `WristIOTalonFX` or `WristIOSim`, for example:
-```
+```java
 @Override
 public void updateInputs(WristIOInputs inputs) {
     inputs.position = Radians.of(sim.getAngleRads());
@@ -64,7 +64,7 @@ public void updateInputs(WristIOInputs inputs) {
 > Raw sensor data is being used to populate the fields in the `inputs` object
 #### How It Is Passed Around
 - In `Wrist.java`, declared and updated like this:
-```
+```java
 public class Wrist extends SubsystemBase {
   private final WristIO io;
   private final WristIOInputs inputs = new WristIOInputs();
@@ -78,7 +78,7 @@ public void periodic() {
 ```
 #### Syntax Example:
 - Aka a set of rules that defines how the code must be written so that the computer understands it
-```
+```java
 public static class WristIOInputs {
   public Angle position = Radians.zero();
   public AngularVelocity velocity = RadiansPerSecond.zero();
@@ -115,7 +115,7 @@ aka simulation implementation
 > Choose which implementation to use based on which real/sim build mode you want to run
 ### How to "Plug In" The Implementation
 - Inside `RobotContainer`, create your subsystem like this:
-```
+```java
 // For real robot
 Wrist wrist = new Wrist(new WristIOTalonFX());
 // For sim
