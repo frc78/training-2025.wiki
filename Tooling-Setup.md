@@ -18,11 +18,17 @@ We'll use GitHub's official CLI tool to set up SSH access automatically.
 
 ### 2. Install GitHub CLI
 
-Follow the instructions here:
-[https://cli.github.com/manual/installation](https://cli.github.com/manual/installation)
+**For Debian/Ubuntu or WSL, run:**
+```
+sudo apt install gh
+```
 
-To confirm it's installed correctly, run:
+**For MacOS, run:**
+```
+brew install gh
+```
 
+**To confirm it's installed correctly, run:**
 ```
 gh --version
 ```
