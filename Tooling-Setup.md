@@ -43,6 +43,7 @@ gh auth login
 
 - When asked to choose a GitHub host, choose **GitHub.com**
 - For protocol, choose **SSH**
+- Don't use a passphrase
 - Authenticate using "Login with a web browser"
 - Continue following the instructions. It will generate and register your SSH key with GitHub automatically.
 
