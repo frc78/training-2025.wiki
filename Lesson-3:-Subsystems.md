@@ -8,15 +8,17 @@ Think of each subsystem as a _self-contained box_ that manages a specific robot 
 
 ## PID Control and Tuning
 
-Many mechanisms (like an arm or wrist) need to move precisely to a target position or speed. A PID controller helps do that by adjusting the motor output based on how far off the target it is.
+Many mechanisms (like an arm or wrist) need to move precisely to a target position or speed. A PID controller helps do that by adjusting the motor output based on how far off the target it is (error).
 
 ### What is PID?
 
-PID stands for:
+PID stands for these 3 aspects:
 
 - **P** (Proportional): Bigger error = bigger correction
 - **I** (Integral): Helps fix small long-term errors (like friction)
 - **D** (Derivative): Reacts to how fast the error is changing (helps smooth things)
+
+The tunable constants kP, kI, and kD represent how much the controller will move based on each aspect.
 
 ### Why Tune PID?
 
