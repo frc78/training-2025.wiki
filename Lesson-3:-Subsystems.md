@@ -34,14 +34,14 @@ PID stands for:
   - Motion profiling
   - Current limiting
 
-## Key Talon FX Features
+### Key Talon FX Features
 
 - Tells the motor to spin forward/backward at x percent power (Motor output power is in between -1.0 to 1.0): `.Set(ControlMode::PercentOutput, value)`
 - Returns motor's encoder position: `.GetSelectedSensorPosition()`
 - Tunes motor's built-in PID controllers: `.Config_kP(...)`, `.Config_kI(...)`, `.Config_kD(...)`, `.Config_kF(...)`
 - `.SetNeutralMode(Brake/Coast)`
 
-## Motion Magic
+### Motion Magic
 
 A control mode in CTRE TalonFX motor controllers that:
 
@@ -57,14 +57,14 @@ For each subsystem (e.g. Wrist), you may see:
 
 > Each plays a different role to make code clean, testable, and adaptable.
 
-## Why This Structure?
+### Why This Structure?
 
 - Makes it easier to switch between real robot and simulation
 - Supports hardware abstraction
 - Enables unit testing without needing the robot
 - Encourages clean separation of logic
 
-## File 1 - `Wrist.java`
+### File 1 - `Wrist.java`
 
 **aka the main logic of the subsystem**
 
@@ -74,7 +74,7 @@ For each subsystem (e.g. Wrist), you may see:
 
 > Think of it as the "brain of the wrist"
 
-## File 2 - `WristIO.java`
+### File 2 - `WristIO.java`
 
 **aka the Java interface file**
 
@@ -147,7 +147,7 @@ public static class WristIOInputs {
 }
 ```
 
-## File 3 - `WristIOTalonFX.java`
+### File 3 - `WristIOTalonFX.java`
 
 **aka real hardware implementation**
 
@@ -157,7 +157,7 @@ public static class WristIOInputs {
 
 > Plug in this file for real-world operation
 
-## File 4 - `WristIOSim.java`
+### File 4 - `WristIOSim.java`
 
 **aka simulation implementation**
 
@@ -167,7 +167,7 @@ public static class WristIOInputs {
 
 > Swap this in when testing in the simulation
 
-## How They Work Together
+### How They Work Together
 
 ```
 Wrist.java
@@ -184,7 +184,7 @@ WristIOSim.java       ← for sim/testing
 
 > Choose which implementation to use based on which real/sim build mode you want to run
 
-### How to "Plug In" The Implementation
+#### How to "Plug In" The Implementation
 
 - Inside `RobotContainer`, create your subsystem like this:
 
@@ -196,7 +196,7 @@ Wrist wrist = new Wrist(new WristIOTalonFX());
 Wrist wrist = new Wrist(new WristIOSim());
 ```
 
-## When to Use This Pattern
+### When to Use This Pattern
 
 - If the subsystem uses motors/sensors
 - Systems that want to be simulated
