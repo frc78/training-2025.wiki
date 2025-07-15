@@ -1,6 +1,8 @@
-## What are subsystems?
-Think of each subsystem as a *self-contained box* that manages a specific robot mechanism.
-- Keeps code organized by robot functions (eg. drivetrain, intake)
+## What are Subsystems?
+
+Think of each subsystem as a _self-contained box_ that manages a specific robot mechanism.
+
+- Keeps code organized by robot functions (e.g. drivetrain, intake)
 - Improve readability
 - Makes testing easier
 
@@ -12,63 +14,93 @@ Many mechanisms (like an arm or wrist) need to move precisely to a target positi
 
 PID stands for:
 
-* **P** (Proportional): Bigger error = bigger correction
-* **I** (Integral): Helps fix small long-term errors (like friction)
-* **D** (Derivative): Reacts to how fast the error is changing (helps smooth things)
+- **P** (Proportional): Bigger error = bigger correction
+- **I** (Integral): Helps fix small long-term errors (like friction)
+- **D** (Derivative): Reacts to how fast the error is changing (helps smooth things)
 
 ### Why Tune PID?
 
-* If the values are too low: system may be too slow or never reach the goal
-* If too high: system may overshoot or oscillate wildly
+- If the values are too low: system may be too slow or never reach the goal
+- If too high: system may overshoot or oscillate wildly
 
 ## CTRE Talon FX Motor
-![alt text](https://store.ctr-electronics.com/cdn/shop/files/Kraken_X60_brushless_motor_powered_by_Talon_FX_5.png?v=1733770224&width=1445)
+
+<img src="https://store.ctr-electronics.com/cdn/shop/files/Kraken_X60_brushless_motor_powered_by_Talon_FX_5.png?v=1733770224&width=1445" alt="Kraken X60" width="500">
+
 - Smart motor controller with integrated encoder (can translate mechanical motion into code representing an angle, position, speed, etc)
-- Supports advanced features
-    - Built in PID controls
-    - Motion profiling
-    - Current limiting
+- Supports advanced features:
+
+  - Built-in PID controls
+  - Motion profiling
+  - Current limiting
+
 ## Key Talon FX Features
+
 - Tells the motor to spin forward/backward at x percent power (Motor output power is in between -1.0 to 1.0): `.Set(ControlMode::PercentOutput, value)`
 - Returns motor's encoder position: `.GetSelectedSensorPosition()`
 - Tunes motor's built-in PID controllers: `.Config_kP(...)`, `.Config_kI(...)`, `.Config_kD(...)`, `.Config_kF(...)`
 - `.SetNeutralMode(Brake/Coast)`
+
 ## Motion Magic
+
 A control mode in CTRE TalonFX motor controllers that:
-- Moves a mechanism to a target positionControls velocity and acceleration
+
+- Moves a mechanism to a target position
+- Controls velocity and acceleration
 - Has built-in control so it is not needed to manually write PID loops
-## Overview
-For each subsystem (eg. Wrist), you may see:
+
+## Code Overview
+
+For each subsystem (e.g. Wrist), you may see:
+
 ![image](https://github.com/user-attachments/assets/8c878868-d375-40d1-a6f0-0689bb007184)
-> Each plays a different role to make code clean, testable, and adaptable. 
+
+> Each plays a different role to make code clean, testable, and adaptable.
+
 ## Why This Structure?
+
 - Makes it easier to switch between real robot and simulation
 - Supports hardware abstraction
 - Enables unit testing without needing the robot
 - Encourages clean separation of logic
+
 ## File 1 - `Wrist.java`
-aka the main logic of the subsystem
+
+**aka the main logic of the subsystem**
+
 - Receives sensor data from `WristIO`
 - Tells `WristIO` what motor outputs to apply
 - Holds PID loops, state machines, etc.
+
 > Think of it as the "brain of the wrist"
+
 ## File 2 - `WristIO.java`
-aka the Java interface file
+
+**aka the Java interface file**
+
 - Defines the contract between the logic and the hardware
 - Includes methods like `updateInputs()`, `setVoltage()`, etc. that must be provided by the real/sim classes.
+
 ```java
 public interface WristIO {
     public void updateInputs(WristIOInputs inputs);
     public void setVoltage(double volts);
 }
 ```
+
 - It ensures that implementations like `WristIOTalonFX` or `WristIOSim` will work when using `Wrist.java`
-> No matter the type of implementation, follow this interface"
+
+> No matter the type of implementation, follow this interface
+
 ### WristIO Inputs
+
 - A data-holding class in `WristIO.java` that represents the current state of the hardware
-- Used to pass data like senor readings and status info from the IO implementation (eg, `WristIOTalonFX`) to the main subsystem logic (`Wrist.java`)
+- Used to pass data like sensor readings and status info from the IO implementation (e.g. `WristIOTalonFX`) to the main subsystem logic (`Wrist.java`)
+
 #### Where It Is Set
+
 - Inside `WristIOTalonFX` or `WristIOSim`, for example:
+
 ```java
 @Override
 public void updateInputs(WristIOInputs inputs) {
@@ -79,9 +111,13 @@ public void updateInputs(WristIOInputs inputs) {
     // Add more
 }
 ```
+
 > Raw sensor data is being used to populate the fields in the `inputs` object
+
 #### How It Is Passed Around
+
 - In `Wrist.java`, declared and updated like this:
+
 ```java
 public class Wrist extends SubsystemBase {
   private final WristIO io;
@@ -94,8 +130,11 @@ public void periodic() {
     // Use the input data for logic after
 }
 ```
-#### Syntax Example:
-- Aka a set of rules that defines how the code must be written so that the computer understands it
+
+#### Syntax Example
+
+**Aka a set of rules that defines how the code must be written so that the computer understands it**
+
 ```java
 public static class WristIOInputs {
   public Angle position = Radians.zero();
@@ -107,39 +146,58 @@ public static class WristIOInputs {
   public boolean connected = false;
 }
 ```
+
 ## File 3 - `WristIOTalonFX.java`
-aka real hardware implementation
+
+**aka real hardware implementation**
+
 - Implements `WristIO` using a TalonFX motor
 - Talks to real motor controllers
 - Updates sensor readings and sends voltage outputs
+
 > Plug in this file for real-world operation
+
 ## File 4 - `WristIOSim.java`
-aka simulation implementation
+
+**aka simulation implementation**
+
 - Mocks sensor values and simulates movement
 - Lets you run and test `Wrist.java` without a robot
 - Implements `WristIO` using WPILib's sim features
+
 > Swap this in when testing in the simulation
+
 ## How They Work Together
-`Wrist.java`
-  
+
+```
+Wrist.java
+
   ↕ (uses)
 
-`WristIO` (interface)
+WristIO (interface)
 
   ↕ (implemented by)
 
-`WristIOTalonFX.java` ← for real robot
-`WristIOSim.java` ← for sim/testing
+WristIOTalonFX.java   ← for real robot
+WristIOSim.java       ← for sim/testing
+```
+
 > Choose which implementation to use based on which real/sim build mode you want to run
+
 ### How to "Plug In" The Implementation
+
 - Inside `RobotContainer`, create your subsystem like this:
+
 ```java
 // For real robot
 Wrist wrist = new Wrist(new WristIOTalonFX());
+
 // For sim
 Wrist wrist = new Wrist(new WristIOSim());
 ```
+
 ## When to Use This Pattern
+
 - If the subsystem uses motors/sensors
 - Systems that want to be simulated
 - Subsystems that's hardware might change later
