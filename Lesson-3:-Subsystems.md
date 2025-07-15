@@ -1,8 +1,26 @@
-## Why Use Subsystems?
+## What are subsystems?
 Think of each subsystem as a *self-contained box* that manages a specific robot mechanism.
 - Keeps code organized by robot functions (eg. drivetrain, intake)
 - Improve readability
 - Makes testing easier
+
+## PID Control and Tuning
+
+Many mechanisms (like an arm or wrist) need to move precisely to a target position or speed. A PID controller helps do that by adjusting the motor output based on how far off the target it is.
+
+### What is PID?
+
+PID stands for:
+
+* **P** (Proportional): Bigger error = bigger correction
+* **I** (Integral): Helps fix small long-term errors (like friction)
+* **D** (Derivative): Reacts to how fast the error is changing (helps smooth things)
+
+### Why Tune PID?
+
+* If the values are too low: system may be too slow or never reach the goal
+* If too high: system may overshoot or oscillate wildly
+
 ## CTRE Talon FX Motor
 ![alt text](https://store.ctr-electronics.com/cdn/shop/files/Kraken_X60_brushless_motor_powered_by_Talon_FX_5.png?v=1733770224&width=1445)
 - Smart motor controller with integrated encoder (can translate mechanical motion into code representing an angle, position, speed, etc)
