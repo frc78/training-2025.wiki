@@ -201,3 +201,8 @@ Wrist wrist = new Wrist(new WristIOSim());
 - If the subsystem uses motors/sensors
 - Systems that want to be simulated
 - Subsystems that's hardware might change later
+
+
+## Task for This Lesson
+
+Follow the instructions [here](https://github.com/frc971/training-2025/tree/main/tasks/lesson3-shooter-task#lesson-3-subsystems-shooter-task). A template project is provided for you in the same folder.
