@@ -28,6 +28,8 @@ sudo apt install gh
 brew install gh
 ```
 
+Alternatively, install from the [latest GitHub release](https://github.com/cli/cli/releases/latest).
+
 **To confirm it's installed correctly, run:**
 ```
 gh --version
