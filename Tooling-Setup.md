@@ -90,13 +90,7 @@ Follow the instructions here:
 
 ## Download the Training Repository
 
-### 7. Get access to the GitHub organization
-
-If you completed the software training sign up form on time, you should have already been added to the "Spartan Robotics" GitHub organization and be able to access the `training-2025` repo.
-
-If not, ask a training lead (e.g. on Slack) to be added to the organization. Provide them with your GitHub username.
-
-### 8. `cd` to the location where you want the `training-2025` folder
+### 7. `cd` to the location where you want the `training-2025` folder
 
 #### Windows users only:
 
@@ -122,7 +116,7 @@ Once you are sure that you are in the location where you want to source, do:
 ln -sf $PWD/training-2025 ~/training-2025
 ```
 
-### 9. Clone the repository
+### 8. Clone the repository
 
 ```
 git clone git@github.com:frc971/training-2025.git
@@ -132,7 +126,7 @@ If you don't have git, download it [here](https://git-scm.com/downloads).
 
 ## Open in VS Code
 
-### 10. Open the folder
+### 9. Open the folder
 
 - Go to **File -> Open Folder**
 - Navigate to the directory where you did `git clone`
@@ -140,4 +134,4 @@ If you don't have git, download it [here](https://git-scm.com/downloads).
 
 ## Final Step
 
-### 11. Read [`CONTRIBUTING.md`](https://github.com/frc971/971-robot-2025/blob/main/CONTRIBUTING.md)
+### 10. Read [`CONTRIBUTING.md`](https://github.com/frc971/971-robot-2025/blob/main/CONTRIBUTING.md)
