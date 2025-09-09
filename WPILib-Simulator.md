@@ -2,9 +2,9 @@
 
 The WPILib simulator allows you to test your code without an actual robot. You should test your solutions to the tasks using the simulator.
 
-## Tutorial
+## Tutorial (watch this first!)
 
-Here is a quick tutorial on how to use the WPILib simulator: https://www.youtube.com/watch?v=fUOoLG90fkQ
+Here is a quick YouTube tutorial on how to use the WPILib simulator: [FRC 971 - WPILib Simulator Tutorial](https://www.youtube.com/watch?v=fUOoLG90fkQ)
 
 ## WPILib Documentation
 
