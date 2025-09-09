@@ -208,3 +208,7 @@ Wrist wrist = new Wrist(new WristIOSim());
 ## Task for This Lesson
 
 Follow the instructions [here](https://github.com/frc971/training-2025/tree/main/tasks/lesson3-shooter-task#lesson-3-subsystems-shooter-task). A template project is provided for you in the same folder.
+
+Important:
+- Please test your solution to the task **in simulation** before submitting. See the [WPILib Simulator](https://github.com/frc971/training-2025/wiki/WPILib-Simulator) page for help.
+- When you are ready to submit, **create a branch and pull request** on this repository with your solution.
