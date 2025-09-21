@@ -1,6 +1,7 @@
 # 2025 Offseason Software Training Wiki
+###### Adapted From FRC 971
 
-Welcome to the 971 software training program. This wiki contains the resources and instructions you'll need to become ready to contribute valuable robot code when the season begins.
+Welcome to the 78 software training program. This wiki contains the resources and instructions you'll need to become ready to contribute valuable robot code when the season begins.
 
 ## Prerequisites
 
